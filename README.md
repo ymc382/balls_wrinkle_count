@@ -1,25 +1,41 @@
 # balls_wrinkle_count
 
-胡桃画像を対象に、ローカルの古典的画像処理で皺の検出・計数を検証するプロジェクトです。画像解析や顔画像への対応はまだ実装していません。
+胡桃画像を題材に、古典的な画像処理による線の検出と計数を学ぶ教育用プロジェクトです。ノイズ・照明補正、二値化、モルフォロジー、細線化、線の追跡を扱います。
 
-## 開発環境
+## 環境構築
 
-Windows 64 bit、Python 3.14.11、Python 標準の venv と pip を使用します。プロジェクト専用 `.venv` は標準 venv で準備済みで、pip 26.3 が利用できます。新規作成の例は次のとおりです。
+Windows 64 bit と Python 3.14.11 を対象としています。Python 標準の仮想環境を作成できます。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip --version
 ```
 
-`requirements.in`、`requirements-dev.in`、`requirements-notebook.in` に用途別の直接依存関係を記載しています。依存関係はまだインストールしておらず、推移依存関係を含む固定ファイルも未作成です。公式セキュリティ情報および TLS クライアント・OS 証明書ストアを確認した後、必要な依存関係を解決・固定し、Windows 向け互換性と脆弱性を検証します。
+実行用の依存パッケージをインストールします。Notebook を使う場合は、代わりに `requirements-notebook.in` を指定してください。
 
-## フォルダ
+```powershell
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -c constraints-win64-py314.txt -r requirements.in
+```
 
-- `data/`: ローカルデータ。Git 管理対象外。
-- `docs/`: 画像処理技術やコードの解説。関連画像は `docs/assets/`。
-- `notebooks/`: Jupyter Notebook。
-- `scripts/`: 実行スクリプト。
-- `src/`: 共通実装。
-- `tests/`: ローカルテスト。Git 管理対象外。
+## 実行方法
 
-`AGENTS.md`、`doc.md`、`PLAN.md`、テスト用ファイルも Git 管理対象外です。実画像、解析結果、Notebook 出力はコミットしません。実画像の精度、ComfyUI の実機動作は未検証です。
+カラーの JPEG または PNG を指定します。結果には皺の推定本数と、比較用の連結成分数が含まれます。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/count_wrinkles.py data/walnut.jpg
+.\.venv\Scripts\python.exe scripts/count_wrinkles.py data/walnut.jpg --roi 20 20 200 160 --overlay-dir data/results
+```
+
+処理の中間結果は [Notebook](notebooks/01_wrinkle_analysis.ipynb) で確認できます。Notebook 用の依存パッケージを入れた環境で、リポジトリのルートから JupyterLab を起動します。
+
+```powershell
+.\.venv\Scripts\jupyter-lab.exe --ip=127.0.0.1
+```
+
+[画像処理の教科書編](docs/tutorial/README.md) と [設定ガイド](docs/reference/code-guide.md) も参照してください。
+
+## 制限事項
+
+- 対象は胡桃画像です。顔画像には対応していません。
+- 推定本数は画像上の線に基づき、実際の皺の本数を保証しません。
+- 実画像での精度は未検証です。

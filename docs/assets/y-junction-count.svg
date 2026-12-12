@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 250" role="img" aria-label="Y字を細線化し主線と側枝に分けて数える">
+<title>Y字を細線化し主線と側枝に分けて数える</title>
+<rect width="810" height="250" rx="16" fill="#f8fafc"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#475569"/></marker></defs>
+<g font-family="sans-serif" fill="#172554" text-anchor="middle">
+<text x="135" y="38" font-size="21" font-weight="700">二値マスク</text><path transform="translate(135 0)" d="M-63 70L0 125L0 190M0 125L63 70" fill="none" stroke="#275a9a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><text x="135" y="228" font-size="15">前景は一つの連結成分</text><path d="M248 126h34" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="405" y="38" font-size="21" font-weight="700">細線化と分岐点</text><path transform="translate(405 0)" d="M-63 70L0 125L0 190M0 125L63 70" fill="none" stroke="#275a9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="405" cy="125" r="7" fill="#d45528"/><text x="405" y="228" font-size="15">次数が3の分岐点</text><path d="M518 126h34" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="675" y="38" font-size="21" font-weight="700">追跡後</text><path transform="translate(675 0)" d="M-63 70L0 125L0 190" fill="none" stroke="#275a9a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(675 0)" d="M0 125L63 70" fill="none" stroke="#d45528" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="675" y="228" font-size="15">主線と側枝の計2本</text>
+</g>
+</svg>

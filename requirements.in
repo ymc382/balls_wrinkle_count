@@ -1,6 +1,3 @@
 numpy
 opencv-python
-pillow
 scikit-image
-scipy
-pyyaml
