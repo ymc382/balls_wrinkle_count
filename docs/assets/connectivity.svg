@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 280" role="img" aria-labelledby="title">
+<title id="title">4近傍と8近傍、および斜めに接する画素の連結成分</title>
+<rect width="820" height="280" rx="14" fill="#f8fafc"/>
+<g font-family="sans-serif" fill="#172554" text-anchor="middle">
+<text x="130" y="34" font-size="21" font-weight="bold">4近傍</text>
+<text x="360" y="34" font-size="21" font-weight="bold">8近傍</text>
+<text x="650" y="34" font-size="21" font-weight="bold">斜めに接する前景</text>
+<g transform="translate(55 55)">
+<path d="M0 0h150v150H0z M50 0v150 M100 0v150 M0 50h150 M0 100h150" fill="#e2e8f0" stroke="#fff" stroke-width="3"/>
+<path d="M50 0h50v50H50z M0 50h50v50H0z M100 50h50v50h-50z M50 100h50v50H50z" fill="#60a5fa"/>
+<rect x="50" y="50" width="50" height="50" fill="#1e3a8a"/><text x="75" y="82" fill="white" font-size="19">注目</text></g>
+<g transform="translate(285 55)">
+<rect width="150" height="150" fill="#60a5fa"/><path d="M50 0v150 M100 0v150 M0 50h150 M0 100h150" stroke="#fff" stroke-width="3"/>
+<rect x="50" y="50" width="50" height="50" fill="#1e3a8a"/><text x="75" y="82" fill="white" font-size="19">注目</text></g>
+<g transform="translate(595 65)">
+<rect width="100" height="100" fill="#e2e8f0"/><rect width="50" height="50" fill="#1e3a8a"/><rect x="50" y="50" width="50" height="50" fill="#1e3a8a"/><path d="M50 0v100 M0 50h100" stroke="#fff" stroke-width="3"/></g>
+<text x="130" y="235" font-size="17">上下左右の4画素</text><text x="360" y="235" font-size="17">斜めを含む8画素</text>
+<text x="650" y="200" font-size="17">4近傍では2成分</text><text x="650" y="227" font-size="17">8近傍では1成分</text>
+</g></svg>

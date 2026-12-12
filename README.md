@@ -32,7 +32,7 @@ python -m venv .venv
 .\.venv\Scripts\jupyter-lab.exe --ip=127.0.0.1
 ```
 
-[画像処理の教科書編](docs/tutorial/README.md) と [設定ガイド](docs/reference/code-guide.md) も参照してください。
+[画像処理の技術解説](docs/tutorial/README.md) と [設定ガイド](docs/reference/code-guide.md) も参照してください。
 
 高解像度画像の細かな模様が誤検出される場合は、`--adaptive` で検出スケールと閾値を調整できます。
 
