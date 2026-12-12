@@ -34,6 +34,12 @@ python -m venv .venv
 
 [画像処理の教科書編](docs/tutorial/README.md) と [設定ガイド](docs/reference/code-guide.md) も参照してください。
 
+高解像度画像の細かな模様が誤検出される場合は、`--adaptive` で検出スケールと閾値を調整できます。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/count_wrinkles.py data/walnut.jpg --adaptive
+```
+
 ## 制限事項
 
 - 対象は胡桃画像です。顔画像には対応していません。

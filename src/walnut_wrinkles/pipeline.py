@@ -1,6 +1,6 @@
 """Local CPU image processing stages shared by the CLI and Notebook."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import cos, isfinite, radians
 from pathlib import Path
 
@@ -37,6 +37,7 @@ class Settings:
     min_branch: float = 5
     max_gap: float = 5
     max_angle: float = 45
+    adaptive: bool = False
 
     def __post_init__(self) -> None:
         if self.method not in ("ridge", "intensity") or self.denoise not in (
@@ -109,13 +110,13 @@ def style_transform(image: Image) -> Image:
     return cv2.cvtColor(image, code)
 
 
-def preprocess(gray: Image, settings: Settings) -> Image:
+def preprocess(gray: Image, settings: Settings, *, noise_kernel: int = 3) -> Image:
     """Apply the selected smoothing and optional illumination correction."""
     result = gray
     if settings.denoise == "gaussian":
-        result = cv2.GaussianBlur(result, (3, 3), 0)
+        result = cv2.GaussianBlur(result, (noise_kernel, noise_kernel), 0)
     elif settings.denoise == "median":
-        result = cv2.medianBlur(result, 3)
+        result = cv2.medianBlur(result, noise_kernel)
     if settings.illumination:
         values = result.astype(np.float32)
         background = cv2.GaussianBlur(values, (0, 0), settings.illumination)
@@ -161,6 +162,31 @@ def binarize(score: Image, region: Image, threshold: int | None) -> Image:
     return ((score > threshold) & (region != 0)).astype(np.uint8)
 
 
+def _adaptive_settings(settings: Settings, region: Image) -> tuple[Settings, float]:
+    # Length thresholds grow linearly; area thresholds grow with the square.
+    _, _, width, height = cv2.boundingRect(region)
+    scale = max(1.0, max(width, height) / 800)
+    return replace(
+        settings,
+        sigmas=tuple(sigma * scale for sigma in settings.sigmas),
+        margin=round(settings.margin * scale),
+        min_area=round(settings.min_area * scale**2),
+        min_length=settings.min_length * scale,
+        min_branch=settings.min_branch * scale,
+        max_gap=settings.max_gap * scale,
+        illumination=settings.illumination * scale,
+    ), scale
+
+
+def _adaptive_threshold(score: Image, region: Image, method: str) -> int:
+    values = score[region != 0]
+    otsu, _ = cv2.threshold(values, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
+    median = np.median(values)
+    mad = np.median(np.abs(values - median))
+    floor = 3 if method == "ridge" else 0
+    return min(255, int(max(otsu, median + 4 * 1.4826 * mad, floor)))
+
+
 def clean_mask(binary: Image, region: Image, settings: Settings) -> Image:
     """Apply morphology and remove components below the configured area."""
     result = binary
@@ -186,10 +212,19 @@ def analyze(
 ) -> Analysis:
     """Analyze a walnut image and retain the teaching stages in memory."""
     gray = style_transform(image)
+    noise_kernel = 3
+    if settings.adaptive:
+        settings, scale = _adaptive_settings(
+            settings, analysis_region(gray.shape, mask, 0)
+        )
+        noise_kernel = 2 * round(scale) + 1
     region = analysis_region(gray.shape, mask, settings.margin)
-    corrected = preprocess(gray, settings)
+    corrected = preprocess(gray, settings, noise_kernel=noise_kernel)
     score = line_response(corrected, settings)
-    binary = binarize(score, region, settings.threshold)
+    threshold = settings.threshold
+    if settings.adaptive and threshold is None:
+        threshold = _adaptive_threshold(score, region, settings.method)
+    binary = binarize(score, region, threshold)
     cleaned = clean_mask(binary, region, settings)
     components, _ = cv2.connectedComponents(cleaned, connectivity=settings.connectivity)
     skeleton = skeletonize(cleaned).astype(np.uint8)

@@ -30,6 +30,9 @@ def main() -> int:
     )
     parser.add_argument("--format", choices=("json", "csv"), default="json")
     parser.add_argument(
+        "--adaptive", action="store_true", help="Adapt to image scale and response"
+    )
+    parser.add_argument(
         "--overlay-dir", type=Path, help="Explicitly save numbered overlay images"
     )
     args = parser.parse_args()
@@ -39,6 +42,8 @@ def main() -> int:
             if args.settings
             else {}
         )
+        if args.adaptive:
+            options = {**options, "adaptive": True}
         settings = Settings(**options)
         mask = read_image(args.mask, mask=True) if args.mask else None
         files = (
@@ -66,6 +71,8 @@ def main() -> int:
             "error": None,
             "settings": asdict(settings),
         }
+        if not settings.adaptive:
+            row["settings"].pop("adaptive")
         try:
             image = read_image(path)
             image_mask = mask
