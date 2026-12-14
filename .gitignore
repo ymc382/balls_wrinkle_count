@@ -229,7 +229,6 @@ __marimo__/
 /tests/
 **/test_*.py
 **/*_test.py
-/data/
 /.uv-cache/
 *.pth
 *.pt

@@ -1,6 +1,6 @@
 {
-  "last_node_id": 9,
-  "last_link_id": 12,
+  "last_node_id": 12,
+  "last_link_id": 19,
   "nodes": [
     {
       "id": 1,
@@ -114,7 +114,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            7
+            14
           ]
         }
       ],
@@ -122,7 +122,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "a single walnut, Japanese black and white manga illustration, bold black ink outlines, crisp cross hatching, expressive screentone shading, high contrast, clear shape and walnut shell grooves, manga panel illustration, no text"
+        "same walnut, same silhouette and position, original object and composition, subtle angular facets and geometric brushstrokes on the surface, cubist color planes following the original shape, original background"
       ],
       "title": "3. Positive prompt"
     },
@@ -152,7 +152,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            8
+            15
           ]
         }
       ],
@@ -160,7 +160,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "color, colorful, photorealistic, blurry, illegible text, watermark, extra objects"
+        "person, people, human, face, portrait, eyes, character, animal, extra objects, famous painting, landscape, scenery, new background, text, logo, watermark"
       ],
       "title": "4. Negative prompt"
     },
@@ -228,12 +228,12 @@
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 7
+          "link": 18
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 8
+          "link": 19
         },
         {
           "name": "latent_image",
@@ -257,10 +257,10 @@
         42,
         "fixed",
         25,
-        7,
+        5.5,
         "euler",
         "normal",
-        0.6
+        0.45
       ],
       "title": "6. Sample / denoise"
     },
@@ -331,7 +331,7 @@
         "Node name for S&R": "SaveImage"
       },
       "widgets_values": [
-        "walnut_manga"
+        "walnut_cubist"
       ],
       "title": "8. Save result"
     },
@@ -361,7 +361,8 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            12
+            12,
+            13
           ]
         }
       ],
@@ -373,6 +374,139 @@
         0.5
       ],
       "title": "2b. Resize input (0.5 = half size)"
+    },
+    {
+      "id": 10,
+      "type": "Canny",
+      "pos": [
+        400,
+        600
+      ],
+      "size": [
+        300,
+        110
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Canny"
+      },
+      "widgets_values": [
+        0.1,
+        0.3
+      ],
+      "title": "Control: detect edges (Canny)"
+    },
+    {
+      "id": 11,
+      "type": "ControlNetLoader",
+      "pos": [
+        760,
+        530
+      ],
+      "size": [
+        330,
+        90
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetLoader"
+      },
+      "widgets_values": [
+        "control_v11p_sd15_canny_fp16.safetensors"
+      ],
+      "title": "ControlNet model (SD 1.5)"
+    },
+    {
+      "id": 12,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [
+        860,
+        650
+      ],
+      "size": [
+        330,
+        210
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 15
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 16
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetApplyAdvanced"
+      },
+      "widgets_values": [
+        0.9,
+        0.0,
+        1.0
+      ],
+      "title": "ControlNet strength"
     }
   ],
   "links": [
@@ -425,22 +559,6 @@
       "IMAGE"
     ],
     [
-      7,
-      3,
-      0,
-      6,
-      1,
-      "CONDITIONING"
-    ],
-    [
-      8,
-      4,
-      0,
-      6,
-      2,
-      "CONDITIONING"
-    ],
-    [
       9,
       5,
       0,
@@ -471,6 +589,62 @@
       5,
       0,
       "IMAGE"
+    ],
+    [
+      13,
+      9,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      3,
+      0,
+      12,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      4,
+      0,
+      12,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      16,
+      11,
+      0,
+      12,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      17,
+      10,
+      0,
+      12,
+      3,
+      "IMAGE"
+    ],
+    [
+      18,
+      12,
+      0,
+      6,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      19,
+      12,
+      1,
+      6,
+      2,
+      "CONDITIONING"
     ]
   ],
   "groups": [],

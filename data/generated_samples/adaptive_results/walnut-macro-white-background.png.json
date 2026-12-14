@@ -1,0 +1,35 @@
+[
+  {
+    "file": "walnut-macro-white-background.png",
+    "status": "ok",
+    "count": 160,
+    "components": 168,
+    "ambiguous": true,
+    "error": null,
+    "settings": {
+      "method": "ridge",
+      "threshold": null,
+      "sigmas": [
+        1,
+        2,
+        3
+      ],
+      "bright": false,
+      "denoise": "gaussian",
+      "illumination": 0,
+      "clahe": false,
+      "opening": 0,
+      "closing": 0,
+      "erosion": 0,
+      "dilation": 0,
+      "min_area": 10,
+      "margin": 4,
+      "connectivity": 8,
+      "min_length": 12,
+      "min_branch": 5,
+      "max_gap": 5,
+      "max_angle": 45,
+      "adaptive": true
+    }
+  }
+]

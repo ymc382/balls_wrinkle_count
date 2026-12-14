@@ -1,6 +1,6 @@
 {
-  "last_node_id": 9,
-  "last_link_id": 12,
+  "last_node_id": 11,
+  "last_link_id": 18,
   "nodes": [
     {
       "id": 1,
@@ -46,9 +46,9 @@
         "Node name for S&R": "CheckpointLoaderSimple"
       },
       "widgets_values": [
-        "DreamShaper_8_pruned.safetensors"
+        "Meina%20V5.1%20-%20Baked%20VAE.safetensors"
       ],
-      "title": "1. SD 1.5 checkpoint"
+      "title": "1. Anime SD 1.5 checkpoint"
     },
     {
       "id": 2,
@@ -70,7 +70,8 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            6
+            6,
+            12
           ]
         },
         {
@@ -86,7 +87,7 @@
         "",
         "image"
       ],
-      "title": "2. Load input image"
+      "title": "2. Load your rough sketch"
     },
     {
       "id": 3,
@@ -114,7 +115,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            7
+            13
           ]
         }
       ],
@@ -122,7 +123,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "a single walnut as a cubist still life, fractured geometric planes, angular faceted shapes, multiple viewpoints, overlapping shapes, bold outlines, muted ochre and blue palette, oil painting on canvas, recognizable walnut"
+        "noumi kudryavka, kudryavka noumi, little busters!, silver hair, blue eyes, white hat, anime character illustration, clean line art, soft cel shading, detailed hair, preserve the pose and composition of the sketch"
       ],
       "title": "3. Positive prompt"
     },
@@ -152,7 +153,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            8
+            14
           ]
         }
       ],
@@ -160,7 +161,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "photograph, photorealistic, soft focus, smooth shading, text, watermark, extra objects"
+        "photorealistic, 3d render, low quality, blurry, bad anatomy, extra fingers, extra arms, missing limbs, text, watermark"
       ],
       "title": "4. Negative prompt"
     },
@@ -182,7 +183,7 @@
         {
           "name": "pixels",
           "type": "IMAGE",
-          "link": 12
+          "link": 6
         },
         {
           "name": "vae",
@@ -228,12 +229,12 @@
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 7
+          "link": 17
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 8
+          "link": 18
         },
         {
           "name": "latent_image",
@@ -260,7 +261,7 @@
         7,
         "euler",
         "normal",
-        0.7
+        0.65
       ],
       "title": "6. Sample / denoise"
     },
@@ -331,29 +332,29 @@
         "Node name for S&R": "SaveImage"
       },
       "widgets_values": [
-        "walnut_cubist"
+        "kudryavka_sketch"
       ],
       "title": "8. Save result"
     },
     {
       "id": 9,
-      "type": "ImageScaleBy",
+      "type": "ImageInvert",
       "pos": [
-        20,
-        510
+        400,
+        600
       ],
       "size": [
-        330,
+        300,
         110
       ],
       "flags": {},
-      "order": 2,
+      "order": 9,
       "mode": 0,
       "inputs": [
         {
           "name": "image",
           "type": "IMAGE",
-          "link": 6
+          "link": 12
         }
       ],
       "outputs": [
@@ -361,18 +362,109 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            12
+            16
           ]
         }
       ],
       "properties": {
-        "Node name for S&R": "ImageScaleBy"
+        "Node name for S&R": "ImageInvert"
+      },
+      "widgets_values": [],
+      "title": "Control: invert sketch"
+    },
+    {
+      "id": 10,
+      "type": "ControlNetLoader",
+      "pos": [
+        760,
+        530
+      ],
+      "size": [
+        330,
+        90
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetLoader"
       },
       "widgets_values": [
-        "lanczos",
-        0.5
+        "control_v11p_sd15_scribble_fp16.safetensors"
       ],
-      "title": "2b. Resize input (0.5 = half size)"
+      "title": "ControlNet model (SD 1.5)"
+    },
+    {
+      "id": 11,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [
+        860,
+        650
+      ],
+      "size": [
+        330,
+        210
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 15
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetApplyAdvanced"
+      },
+      "widgets_values": [
+        0.8,
+        0.0,
+        1.0
+      ],
+      "title": "ControlNet strength"
     }
   ],
   "links": [
@@ -420,25 +512,9 @@
       6,
       2,
       0,
-      9,
+      5,
       0,
       "IMAGE"
-    ],
-    [
-      7,
-      3,
-      0,
-      6,
-      1,
-      "CONDITIONING"
-    ],
-    [
-      8,
-      4,
-      0,
-      6,
-      2,
-      "CONDITIONING"
     ],
     [
       9,
@@ -466,11 +542,59 @@
     ],
     [
       12,
+      2,
+      0,
       9,
       0,
-      5,
-      0,
       "IMAGE"
+    ],
+    [
+      13,
+      3,
+      0,
+      11,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      4,
+      0,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      10,
+      0,
+      11,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      16,
+      9,
+      0,
+      11,
+      3,
+      "IMAGE"
+    ],
+    [
+      17,
+      11,
+      0,
+      6,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      18,
+      11,
+      1,
+      6,
+      2,
+      "CONDITIONING"
     ]
   ],
   "groups": [],
