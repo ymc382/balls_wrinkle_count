@@ -168,9 +168,4 @@ Notebook では途中画像を段階ごとに確認できます。既定入力�
 
 ### わかりやすいサンプル
 
-| 元画像 | 検出結果 |
-| --- | --- |
-| ![合成金玉の元画像](../data/synthetic_walnut/walnut.png) | ![合成金玉のadaptiveの結果](../data/synthetic_walnut/adaptive_results/walnut.png.overlay.png) |
-|  | 推定 8 本 |
-
-
+![合成画像の処理順。入力、グレースケール化、ノイズ抑制、溝の強調、二値化、小成分の除去、細線化、追跡の8段階を示す。推定8本。](assets/blog/synthetic-walnut-processing.png)
