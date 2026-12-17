@@ -173,13 +173,4 @@ Notebook では途中画像を段階ごとに確認できます。既定入力�
 | ![合成金玉の元画像](../data/synthetic_walnut/walnut.png) | ![合成金玉のadaptiveの結果](../data/synthetic_walnut/adaptive_results/walnut.png.overlay.png) |
 |  | 推定 8 本 |
 
-### 鬼の面
-
-| 元画像 | 検出結果 |
-| --- | --- |
-| ![刃牙のサンプル画像の元画像](../data/downloaded_samples/baki-hanma-brain.jpg) | ![刃牙のサンプル画像のadaptiveの結果](../data/downloaded_samples/adaptive_results/baki-hanma-brain.jpg.overlay.png) |
-|  | 推定 85 本 |
-| ![勇次郎のサンプル画像の元画像](../data/downloaded_samples/yujiro-hanma-back.jpg) | ![勇次郎のサンプル画像のadaptiveの結果](../data/downloaded_samples/adaptive_results/yujiro-hanma-back.jpg.overlay.png) |
-|  | 推定 47 本 |
-
 
